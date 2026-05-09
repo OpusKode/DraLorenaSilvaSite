@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dra. Lorena Silva — Fisioterapia para Escoliose</title>
+<meta name="description" content="Tratamento especializado em escoliose. Atendimento clínico personalizado com a Dra. Lorena Silva, fisioterapeuta." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="styles.css" />
+
+<style>
+  @page { size: A4 portrait; margin: 14mm; }
+
+  html, body {
+    overflow: visible !important;
+    background: #fff !important;
+  }
+
+  /* tirar elementos não imprimíveis */
+  .nav,
+  .mobile-menu,
+  .menu-toggle,
+  .whatsapp-fab,
+  .hero-scroll-cue,
+  .tweaks-panel,
+  .tweaks-toggle,
+  [data-tweaks-root],
+  .form,
+  .form-grid,
+  .form-actions,
+  .form-note,
+  .divider {
+    display: none !important;
+  }
+
+  /* remover animações, sticky, overflow */
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1 !important; transform: none !important; }
+  .contact-info { position: static !important; }
+  section { overflow: visible !important; }
+
+  /* preservar cores */
+  body, .how, .contact, .pillars-grid, .treatment, .form, .footer {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  body {
+    font-size: 11pt;
+    line-height: 1.5;
+  }
+
+  /* tipografia mais comportada para impressão */
+  .hero { padding-top: 0 !important; padding-bottom: 1.5rem !important; }
+  .hero-title { font-size: 32pt !important; line-height: 1.05 !important; }
+  .hero-name-stamp .hn-name { font-size: 22pt !important; }
+  .h-section { font-size: 22pt !important; line-height: 1.1 !important; }
+  .hero-lede, .lede { font-size: 11pt !important; line-height: 1.55 !important; }
+
+  /* hero em grid 2 colunas mesmo na impressão */
+  .hero-grid {
+    display: grid !important;
+    grid-template-columns: 1.1fr 1fr !important;
+    gap: 1.5rem !important;
+    align-items: center !important;
+  }
+  .hero-text { order: 1 !important; align-items: flex-start !important; text-align: left !important; }
+  .hero-portrait-wrap { order: 2 !important; max-height: none !important; aspect-ratio: 4 / 5 !important; max-width: none !important; }
+  .hero-portrait-frame { display: none !important; }
+  .hero-cta { display: none !important; }
+
+  /* about: foto e texto lado a lado */
+  .about-image-wrap { display: block !important; max-width: 280px; }
+  .about-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1.4fr !important;
+    gap: 2rem !important;
+  }
+  .about-grid > div:not(.about-image-wrap) {
+    display: block !important;
+    text-align: left !important;
+    align-items: flex-start !important;
+  }
+  .about-text { margin-left: 0 !important; margin-right: 0 !important; }
+  .eyebrow { justify-content: flex-start !important; }
+  .about-cta { display: none !important; }
+
+  /* how-list 2 colunas */
+  .how-list {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    border-left: 1px solid #ddd !important;
+  }
+  .how-list li { padding: 1rem 1.25rem !important; }
+
+  /* tratamentos 2 colunas */
+  .treatments-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+  .treatment { padding: 1.25rem !important; }
+
+  /* contato 2 colunas */
+  .contact-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+  .contact-list { gap: .85rem !important; }
+  .contact-list li {
+    grid-template-columns: 28px 1fr !important;
+    text-align: left !important;
+    justify-items: start !important;
+    border: 0 !important;
+    padding: .35rem 0 !important;
+  }
+
+  /* page breaks limpos */
+  section { break-inside: avoid; page-break-inside: avoid; }
+  .hero { break-after: page; page-break-after: always; }
+  .about { break-after: page; page-break-after: always; }
+  .how { break-after: page; page-break-after: always; }
+  .treatments { break-after: page; page-break-after: always; }
+  .location { break-after: page; page-break-after: always; }
+  .faq { break-after: page; page-break-after: always; }
+  .footer { break-before: auto; }
+
+  .faq-item { break-inside: avoid; }
+  .faq-q { padding: .85rem 0 !important; cursor: default !important; }
+  .faq-icon { display: none !important; }
+  .faq-a { max-height: none !important; }
+  .faq-a-inner { padding: 0 0 .85rem !important; }
+
+  /* mapa */
+  .location iframe { break-inside: avoid; }
+
+  /* footer compacto */
+  .footer { padding: 1.5rem 0 !important; break-inside: avoid; }
+
+  /* esconder elementos que dependem só de interatividade */
+  .nav-links, .nav-cta { display: none !important; }
+}
+
+/* aplicar regras de print sempre, para o navegador renderizar como print */
+@media screen {
+  body { background: #fff; }
+}
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+
+<script type="text/babel">
+  // Aguardar fontes + render React + 500ms antes de imprimir
+  (async () => {
+    try {
+      if (document.fonts && document.fonts.ready) {
+        await document.fonts.ready;
+      }
+    } catch (e) {}
+    // dar tempo para Babel transpilar app.jsx e React montar
+    const waitForRoot = () => new Promise((resolve) => {
+      const check = () => {
+        const root = document.getElementById("root");
+        if (root && root.children.length > 0) resolve();
+        else setTimeout(check, 100);
+      };
+      check();
+    });
+    await waitForRoot();
+    await new Promise(r => setTimeout(r, 800));
+    window.print();
+  })();
+</script>
+</body>
+</html>
